@@ -45,13 +45,13 @@ public class HopperListeners implements Listener {
                 String uuid = null;
 
                 // gets owner of hopper or hopper minecart
-                if (e.getInventory().getHolder() instanceof Hopper) {
-                    TileState state = (TileState) e.getInventory().getLocation().getBlock().getState();
+                if (e.getInventory().getHolder(false) instanceof Hopper) {
+                    TileState state = (TileState) e.getInventory().getLocation().getBlock().getState(false);
                     NamespacedKey key = new NamespacedKey(plugin, "MfmHopperOwner");
                     uuid = state.getPersistentDataContainer().get(key, PersistentDataType.STRING);
                 }
-                else if(e.getInventory().getHolder() instanceof HopperMinecart){
-                    Entity hopperMinecart = (Entity) e.getInventory().getHolder();
+                else if(e.getInventory().getHolder(false) instanceof HopperMinecart){
+                    Entity hopperMinecart = (Entity) e.getInventory().getHolder(false);
                     NamespacedKey key = new NamespacedKey(plugin, "MfmHopperOwner");
                     uuid = hopperMinecart.getPersistentDataContainer().get(key, PersistentDataType.STRING);
                 }
